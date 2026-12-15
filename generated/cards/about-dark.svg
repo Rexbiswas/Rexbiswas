@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="265" viewBox="0 0 1280 265">
  <defs>
   <linearGradient id="scanGrad-dark" x1="0" y1="0" x2="1" y2="0">
-   <stop offset="0%" stop-color="#FF5A5E" stop-opacity="0"/>
-   <stop offset="50%" stop-color="#FF5A5E" stop-opacity="0.14"/>
-   <stop offset="100%" stop-color="#FF5A5E" stop-opacity="0"/>
+   <stop offset="0%" stop-color="#A855F7" stop-opacity="0"/>
+   <stop offset="50%" stop-color="#A855F7" stop-opacity="0.14"/>
+   <stop offset="100%" stop-color="#A855F7" stop-opacity="0"/>
   </linearGradient>
   <clipPath id="cardClip-dark-1280-265"><rect width="1280" height="265" rx="22"/></clipPath>
  </defs>
- <rect width="100%" height="100%" rx="22" fill="#140A0B" stroke="#331A1D"/>
+ <rect width="100%" height="100%" rx="22" fill="#0D0814" stroke="#2B1E3D"/>
  <style>
   text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
   .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -36,19 +36,19 @@
 </style>
  <g clip-path="url(#cardClip-dark-1280-265)">
   <rect class="scan" x="0" y="0" width="120" height="265" fill="url(#scanGrad-dark)"/>
-  <circle class="pulse" cx="38" cy="40" r="4" fill="#FF5A5E"/>
-  <text class="slideL" x="52" y="47" fill="#FBF3EC" font-size="22" font-weight="700">About</text>
- <rect class="slideL" style="animation-delay:0.00s" x="34" y="74" width="1212" height="34" rx="9" fill="#1B0D0F" stroke="#331A1D"/>
- <circle class="pulse" style="animation-delay:0.00s" cx="54" cy="91" r="5" fill="#FF5A5E"/>
- <text class="rise" style="animation-delay:0.10s" x="74" y="97" fill="#FBF3EC" font-size="17">Building modern web applications and AI-powered tools</text>
- <rect class="slideL" style="animation-delay:0.08s" x="34" y="118" width="1212" height="34" rx="9" fill="#1B0D0F" stroke="#331A1D"/>
- <circle class="pulse" style="animation-delay:0.30s" cx="54" cy="135" r="5" fill="#FF5A5E"/>
- <text class="rise" style="animation-delay:0.18s" x="74" y="141" fill="#FBF3EC" font-size="17">Developing full-stack products with React and Node.js</text>
- <rect class="slideL" style="animation-delay:0.16s" x="34" y="162" width="1212" height="34" rx="9" fill="#1B0D0F" stroke="#331A1D"/>
- <circle class="pulse" style="animation-delay:0.60s" cx="54" cy="179" r="5" fill="#FF5A5E"/>
- <text class="rise" style="animation-delay:0.26s" x="74" y="185" fill="#FBF3EC" font-size="17">Exploring AI engineering, automation and developer tools</text>
- <rect class="slideL" style="animation-delay:0.24s" x="34" y="206" width="1212" height="34" rx="9" fill="#1B0D0F" stroke="#331A1D"/>
- <circle class="pulse" style="animation-delay:0.90s" cx="54" cy="223" r="5" fill="#FF5A5E"/>
- <text class="rise" style="animation-delay:0.34s" x="74" y="229" fill="#FBF3EC" font-size="17">Based in Delhi, India</text>
+  <circle class="pulse" cx="38" cy="40" r="4" fill="#A855F7"/>
+  <text class="slideL" x="52" y="47" fill="#F6F1FB" font-size="22" font-weight="700">About</text>
+ <rect class="slideL" style="animation-delay:0.00s" x="34" y="74" width="1212" height="34" rx="9" fill="#150E20" stroke="#2B1E3D"/>
+ <circle class="pulse" style="animation-delay:0.00s" cx="54" cy="91" r="5" fill="#A855F7"/>
+ <text class="rise" style="animation-delay:0.10s" x="74" y="97" fill="#F6F1FB" font-size="17">Building modern web applications and AI-powered tools</text>
+ <rect class="slideL" style="animation-delay:0.08s" x="34" y="118" width="1212" height="34" rx="9" fill="#150E20" stroke="#2B1E3D"/>
+ <circle class="pulse" style="animation-delay:0.30s" cx="54" cy="135" r="5" fill="#A855F7"/>
+ <text class="rise" style="animation-delay:0.18s" x="74" y="141" fill="#F6F1FB" font-size="17">Developing full-stack products with React and Node.js</text>
+ <rect class="slideL" style="animation-delay:0.16s" x="34" y="162" width="1212" height="34" rx="9" fill="#150E20" stroke="#2B1E3D"/>
+ <circle class="pulse" style="animation-delay:0.60s" cx="54" cy="179" r="5" fill="#A855F7"/>
+ <text class="rise" style="animation-delay:0.26s" x="74" y="185" fill="#F6F1FB" font-size="17">Exploring AI engineering, automation and developer tools</text>
+ <rect class="slideL" style="animation-delay:0.24s" x="34" y="206" width="1212" height="34" rx="9" fill="#150E20" stroke="#2B1E3D"/>
+ <circle class="pulse" style="animation-delay:0.90s" cx="54" cy="223" r="5" fill="#A855F7"/>
+ <text class="rise" style="animation-delay:0.34s" x="74" y="229" fill="#F6F1FB" font-size="17">Based in Delhi, India</text>
  </g>
 </svg>
