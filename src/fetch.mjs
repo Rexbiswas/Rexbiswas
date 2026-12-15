@@ -72,8 +72,17 @@ await fs.mkdir(path.dirname(out), { recursive: true });
 await fs.writeFile(out, JSON.stringify(data, null, 2));
 console.log(`Fetched GitHub data for ${u.login}.`);
 function sampleData(login) {
+  const weeks = Array.from({ length: 53 }, (_, w) => ({
+    contributionDays: Array.from({ length: 7 }, (__, d) => {
+      const date = new Date(Date.now() - ((52 - w) * 7 + (6 - d)) * 86400000).toISOString().slice(0, 10);
+      const v = (w * 7 + d * 3) % 11;
+      const contributionCount = v < 4 ? 0 : v < 7 ? 2 : v < 9 ? 5 : v === 9 ? 9 : 14;
+      return { date, contributionCount };
+    })
+  }));
+  const totalContributions = weeks.flatMap(w => w.contributionDays).reduce((s, d) => s + d.contributionCount, 0);
   return {sample:true, fetchedAt:new Date().toISOString(), username:login, profileUrl:`https://github.com/${login}`,
     followers:12, publicRepos:18, stars:34, commits:120, pullRequests:14, issues:8,
-    totalContributions:286, weeks:[], languages:[{name:"JavaScript",percent:45},{name:"TypeScript",percent:30},{name:"Python",percent:15},{name:"CSS",percent:10}],
+    totalContributions, weeks, languages:[{name:"JavaScript",percent:45},{name:"TypeScript",percent:30},{name:"Python",percent:15},{name:"CSS",percent:10}],
     repositories:[]};
 }
