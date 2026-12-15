@@ -1,0 +1,21 @@
+{
+  "name": "github-square-profile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "fetch": "node src/fetch.mjs",
+    "render": "node src/render.mjs",
+    "build": "node src/build.mjs",
+    "validate": "node scripts/validate.mjs",
+    "preview": "node scripts/preview.mjs"
+  },
+  "dependencies": {
+    "sharp": "0.34.5",
+    "simple-icons": "15.15.0"
+  },
+  "devDependencies": {}
+}

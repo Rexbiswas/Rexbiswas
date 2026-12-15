@@ -1,0 +1,91 @@
+{
+  "username": "Rexbiswas",
+  "name": "Rishi Biswas",
+  "shortName": "RISHI",
+  "role": "Full-Stack Developer",
+  "location": "Delhi, India",
+  "accent": "#2563EB",
+  "about": [
+    "Building modern web applications and AI-powered tools",
+    "Developing full-stack products with React and Node.js",
+    "Exploring AI engineering, automation and developer tools",
+    "Based in Delhi, India"
+  ],
+  "stack": [
+    "JavaScript",
+    "React",
+    "Next.js",
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "MySQL",
+    "Python",
+    "PHP",
+    "Tailwind CSS",
+    "GSAP",
+    "Three.js"
+  ],
+  "projects": [
+    {
+      "name": "Syncode",
+      "url": "https://github.com/Rexbiswas/syncodeVSMG",
+      "description": "An IDE extension focused on improving developer workflows.",
+      "language": "TypeScript",
+      "tags": [
+        "VS Code",
+        "Developer Tools"
+      ]
+    },
+    {
+      "name": "Orian AI",
+      "url": "https://github.com/Rexbiswas/orianAI",
+      "description": "A personal AI assistant with automation capabilities.",
+      "language": "JavaScript",
+      "tags": [
+        "AI",
+        "Automation"
+      ]
+    },
+    {
+      "name": "TravelGo",
+      "url": "https://github.com/Rexbiswas/travelgo",
+      "description": "An AI-assisted travel planning platform.",
+      "language": "TypeScript",
+      "tags": [
+        "Next.js",
+        "Travel"
+      ]
+    },
+    {
+      "name": "Portfolio",
+      "url": "https://github.com/Rexbiswas/portfolio",
+      "description": "A portfolio showcasing modern interactive web experiences.",
+      "language": "JavaScript",
+      "tags": [
+        "GSAP",
+        "Three.js"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/Rexbiswas",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/rishi-biswas-0474a6258/",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:rexbiswas1@gmail.com",
+      "icon": "mail"
+    }
+  ],
+  "bio": "Building modern web applications and AI-powered tools.",
+  "theme": "blue",
+  "avatar": "assets/avatar.jpg",
+  "pixelAvatar": "assets/avatar-pixel.png"
+}
