@@ -1,17 +1,27 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import sharp from "sharp";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const config = JSON.parse(await fs.readFile(path.join(here, "config/config.json"), "utf8"));
 let data;
 try { data = JSON.parse(await fs.readFile(path.join(here, "data/github.json"), "utf8")); }
 catch { data = { sample: true, username: config.username, followers: 0, publicRepos: 0, stars: 0, commits: 0, pullRequests: 0, issues: 0, totalContributions: 0, languages: [], weeks: [] }; }
-const avatarPath = path.resolve(here, "../assets/avatar-pixel.png");
-let avatarDataUri = "";
-try {
-  const avatarBytes = await fs.readFile(avatarPath);
-  avatarDataUri = `data:image/png;base64,${avatarBytes.toString("base64")}`;
-} catch { console.warn("Pixel avatar not found; header will use the square motif."); }
+const GRID = 40;
+let avatarPixels = [];
+for (const rel of ["../assets/avatar.jpg", "../assets/avatar-pixel.png"]) {
+  try {
+    const raw = await sharp(path.resolve(here, rel))
+      .resize(GRID, GRID, { fit: "cover" })
+      .greyscale()
+      .normalise()
+      .raw()
+      .toBuffer();
+    avatarPixels = Array.from(raw);
+    break;
+  } catch {}
+}
+if (!avatarPixels.length) console.warn("Avatar image not found; header will use the square motif.");
 const out = path.resolve(here, "../generated/cards");
 await fs.mkdir(out, { recursive: true });
 const esc = s => String(s ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
@@ -23,7 +33,7 @@ function svg(title, body, theme, w = 1280, h = 260) {
   const c = colors[theme], sample = data.sample ? `<text x="${w - 28}" y="34" text-anchor="end" fill="${c.muted}" font-size="13">SAMPLE DATA</text>` : "";
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
  <rect width="100%" height="100%" rx="22" fill="${c.bg}" stroke="${c.border}"/>
- <style>text{font-family:Arial, sans-serif}.tile{animation:pop 12s ease-in-out infinite}@keyframes pop{0%,8%{opacity:0;transform:translateY(8px)}20%,82%{opacity:1;transform:translateY(0)}95%,100%{opacity:0}}</style>
+ <style>text{font-family:Arial, sans-serif}.tile{animation:pop 12s ease-in-out infinite}.px{transform-box:fill-box;transform-origin:center;animation:pxWave 4.5s ease-in-out infinite}@keyframes pop{0%,8%{opacity:0;transform:translateY(8px)}20%,82%{opacity:1;transform:translateY(0)}95%,100%{opacity:0}}@keyframes pxWave{0%,45%,75%,100%{opacity:1;transform:scale(1)}60%{opacity:.5;transform:scale(.72)}}</style>
  <text x="32" y="48" fill="${c.text}" font-size="24" font-weight="700">${esc(title)}</text>${sample}${body}</svg>`;
 }
 function save(name, body, w, h) {
@@ -33,7 +43,20 @@ function save(name, body, w, h) {
     fs.writeFile(path.join(out, `${name.toLowerCase().replaceAll(" ", "-")}-${theme}.svg`), markup);
   }
 }
-save("Header", (t, c) => `${avatarDataUri ? `<image href="${avatarDataUri}" x="34" y="42" width="230" height="230" preserveAspectRatio="xMidYMid slice"/>` : ""}
+function avatarMosaic(theme, c) {
+  if (!avatarPixels.length) return "";
+  const ramp = theme === "dark"
+    ? ["#24100F", "#4A0E12", "#7C1117", "#B21820", "#E12D39", "#FF5A5E"]
+    : ["#5A0A0E", "#8A1016", "#B91C1C", "#E1141A", "#F25F5C", "#F1E2DD"];
+  const cells = avatarPixels.map((v, idx) => {
+    const gx = idx % GRID, gy = Math.floor(idx / GRID);
+    const fill = ramp[Math.min(ramp.length - 1, Math.floor((v / 256) * ramp.length))];
+    const delay = ((gx + gy) * 0.035).toFixed(2);
+    return `<rect class="px" style="animation-delay:${delay}s" x="${34 + gx * 5}" y="${62 + gy * 5}" width="4" height="4" rx="1" fill="${fill}"/>`;
+  }).join("");
+  return `<rect x="28" y="56" width="211" height="211" rx="14" fill="${c.bg}" stroke="${c.border}"/>${cells}`;
+}
+save("Header", (t, c) => `${avatarMosaic(t, c)}
  <text x="292" y="105" fill="${c.text}" font-size="48" font-weight="700">${esc(config.name)}</text>
  <text x="294" y="148" fill="${c.muted}" font-size="22">${esc(config.role)} · ${esc(config.location)}</text>
  <text x="294" y="187" fill="${c.text}" font-size="17">${esc(config.bio || "")}</text>
