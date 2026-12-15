@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="210" viewBox="0 0 1280 210">
  <defs>
   <linearGradient id="scanGrad-dark" x1="0" y1="0" x2="1" y2="0">
-   <stop offset="0%" stop-color="#A855F7" stop-opacity="0"/>
-   <stop offset="50%" stop-color="#A855F7" stop-opacity="0.14"/>
-   <stop offset="100%" stop-color="#A855F7" stop-opacity="0"/>
+   <stop offset="0%" stop-color="#A78BFA" stop-opacity="0"/>
+   <stop offset="50%" stop-color="#A78BFA" stop-opacity="0.14"/>
+   <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
   </linearGradient>
   <clipPath id="cardClip-dark-1280-210"><rect width="1280" height="210" rx="22"/></clipPath>
  </defs>
- <rect width="100%" height="100%" rx="22" fill="#0D0814" stroke="#2B1E3D"/>
+ <rect width="100%" height="100%" rx="22" fill="#130B24" stroke="#35204F"/>
  <style>
   text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
   .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -36,11 +36,11 @@
 </style>
  <g clip-path="url(#cardClip-dark-1280-210)">
   <rect class="scan" x="0" y="0" width="120" height="210" fill="url(#scanGrad-dark)"/>
-  <circle class="pulse" cx="38" cy="40" r="4" fill="#A855F7"/>
-  <text class="slideL" x="52" y="47" fill="#F6F1FB" font-size="22" font-weight="700">Footer</text>
- <rect class="rise" x="34" y="74" width="1212" height="104" rx="14" fill="#150E20" stroke="#2B1E3D"/>
- <text class="mono slideL" style="animation-delay:.1s" x="60" y="114" fill="#A855F7" font-size="20">$ git push origin main</text>
- <rect class="blink" x="322" y="96" width="10" height="22" rx="2" fill="#A855F7"/>
- <text class="mono rise" style="animation-delay:.35s" x="60" y="152" fill="#F6F1FB" font-size="18">Everything up-to-date ✓</text>
+  <circle class="pulse" cx="38" cy="40" r="4" fill="#A78BFA"/>
+  <text class="slideL" x="52" y="47" fill="#F5EDFF" font-size="22" font-weight="700">Footer</text>
+ <rect class="rise" x="34" y="74" width="1212" height="104" rx="14" fill="#1B1133" stroke="#35204F"/>
+ <text class="mono slideL" style="animation-delay:.1s" x="60" y="114" fill="#A78BFA" font-size="20">$ git push origin main</text>
+ <rect class="blink" x="322" y="96" width="10" height="22" rx="2" fill="#A78BFA"/>
+ <text class="mono rise" style="animation-delay:.35s" x="60" y="152" fill="#F5EDFF" font-size="18">Everything up-to-date ✓</text>
  </g>
 </svg>
