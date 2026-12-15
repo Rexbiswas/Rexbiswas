@@ -31,14 +31,14 @@ const esc = s => String(s ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;"
 
 const colors = {
   dark: {
-    bg: "#140A0B", card: "#1B0D0F", border: "#331A1D", text: "#FBF3EC", muted: "#A98F8B",
-    empty: "#24100F", mid: "#9A1218", accent: "#FF5A5E",
-    heat: ["#24100F", "#5C1014", "#9A1218", "#D9262E", "#FF5A5E"]
+    bg: "#0D0814", card: "#150E20", border: "#2B1E3D", text: "#F6F1FB", muted: "#A395B5",
+    empty: "#1D132B", mid: "#6D28D9", accent: "#A855F7",
+    heat: ["#1D132B", "#4C1D95", "#6D28D9", "#9333EA", "#C084FC"]
   },
   light: {
-    bg: "#FBF3EC", card: "#F6E9E4", border: "#EAD3CC", text: "#1E0B0C", muted: "#7A5E5A",
-    empty: "#F1E2DD", mid: "#F08A80", accent: "#E1141A",
-    heat: ["#F1E2DD", "#F5B5B0", "#EC6D68", "#E1141A", "#9A1218"]
+    bg: "#FAF7FD", card: "#F3ECFA", border: "#DFD1EE", text: "#180E24", muted: "#6D5A82",
+    empty: "#EAE0F5", mid: "#C084FC", accent: "#7C3AED",
+    heat: ["#EAE0F5", "#D8B4FE", "#A855F7", "#7C3AED", "#5B21B6"]
   }
 };
 
@@ -102,8 +102,8 @@ function save(name, body, w, h) {
 function avatarMosaic(theme, c) {
   if (!avatarPixels.length) return "";
   const ramp = theme === "dark"
-    ? ["#24100F", "#4A0E12", "#7C1117", "#B21820", "#E12D39", "#FF5A5E"]
-    : ["#5A0A0E", "#8A1016", "#B91C1C", "#E1141A", "#F25F5C", "#F1E2DD"];
+    ? ["#1D132B", "#3B1566", "#5B21B6", "#7C3AED", "#A855F7", "#D8B4FE"]
+    : ["#3B0764", "#5B21B6", "#7C3AED", "#9333EA", "#C084FC", "#EAE0F5"];
   const cells = avatarPixels.map((v, idx) => {
     const gx = idx % GRID, gy = Math.floor(idx / GRID);
     const fill = ramp[Math.min(ramp.length - 1, Math.floor((v / 256) * ramp.length))];
