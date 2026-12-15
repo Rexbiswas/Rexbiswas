@@ -2,6 +2,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import { processStreakData } from "./streak.processor.mjs";
+import { renderStreakCard, STREAK_THEMES } from "./streak.renderer.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const config = JSON.parse(await fs.readFile(path.join(here, "config/config.json"), "utf8"));
@@ -31,14 +33,14 @@ const esc = s => String(s ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;"
 
 const colors = {
   dark: {
-    bg: "#0D0814", card: "#150E20", border: "#2B1E3D", text: "#F6F1FB", muted: "#A395B5",
-    empty: "#1D132B", mid: "#6D28D9", accent: "#A855F7",
-    heat: ["#1D132B", "#4C1D95", "#6D28D9", "#9333EA", "#C084FC"]
+    bg: STREAK_THEMES.dark.bg, card: STREAK_THEMES.dark.card, border: STREAK_THEMES.dark.border,
+    text: STREAK_THEMES.dark.text, muted: STREAK_THEMES.dark.muted,
+    empty: STREAK_THEMES.dark.levels[0], mid: STREAK_THEMES.dark.levels[2], accent: STREAK_THEMES.dark.secondary
   },
   light: {
-    bg: "#FAF7FD", card: "#F3ECFA", border: "#DFD1EE", text: "#180E24", muted: "#6D5A82",
-    empty: "#EAE0F5", mid: "#C084FC", accent: "#7C3AED",
-    heat: ["#EAE0F5", "#D8B4FE", "#A855F7", "#7C3AED", "#5B21B6"]
+    bg: STREAK_THEMES.light.bg, card: STREAK_THEMES.light.card, border: STREAK_THEMES.light.border,
+    text: STREAK_THEMES.light.text, muted: STREAK_THEMES.light.muted,
+    empty: STREAK_THEMES.light.levels[0], mid: STREAK_THEMES.light.levels[3], accent: STREAK_THEMES.light.primary
   }
 };
 
@@ -91,19 +93,20 @@ function svg(title, body, theme, w = 1280, h = 260) {
 </svg>`;
 }
 
+const writes = [];
 function save(name, body, w, h) {
   for (const theme of ["dark", "light"]) {
     const c = colors[theme];
     const markup = svg(name, body(theme, c), theme, w, h);
-    fs.writeFile(path.join(out, `${name.toLowerCase().replaceAll(" ", "-")}-${theme}.svg`), markup);
+    writes.push(fs.writeFile(path.join(out, `${name.toLowerCase().replaceAll(" ", "-")}-${theme}.svg`), markup));
   }
 }
 
 function avatarMosaic(theme, c) {
   if (!avatarPixels.length) return "";
   const ramp = theme === "dark"
-    ? ["#1D132B", "#3B1566", "#5B21B6", "#7C3AED", "#A855F7", "#D8B4FE"]
-    : ["#3B0764", "#5B21B6", "#7C3AED", "#9333EA", "#C084FC", "#EAE0F5"];
+    ? STREAK_THEMES.dark.levels
+    : ["#5B21B6", "#7C3AED", "#9333EA", "#A78BFA", "#C4B5FD", "#F3E8FF"];
   const cells = avatarPixels.map((v, idx) => {
     const gx = idx % GRID, gy = Math.floor(idx / GRID);
     const fill = ramp[Math.min(ramp.length - 1, Math.floor((v / 256) * ramp.length))];
@@ -111,61 +114,6 @@ function avatarMosaic(theme, c) {
     return `<rect class="px" style="animation-delay:${delay}s" x="${34 + gx * 5}" y="${62 + gy * 5}" width="4" height="4" rx="1" fill="${fill}"/>`;
   }).join("");
   return `<rect class="popIn" x="28" y="56" width="211" height="211" rx="14" fill="${c.card}" stroke="${c.border}"/>${cells}`;
-}
-
-function computeStreaks(weeks) {
-  const days = (weeks || []).flatMap(w => w.contributionDays || []);
-  let longest = 0, run = 0, activeDays = 0;
-  for (const d of days) {
-    if (d.contributionCount > 0) { run++; activeDays++; if (run > longest) longest = run; }
-    else run = 0;
-  }
-  let current = 0;
-  for (let i = days.length - 1; i >= 0; i--) {
-    if (days[i].contributionCount > 0) current++;
-    else if (i < days.length - 1) break;
-  }
-  return { current, longest, activeDays };
-}
-
-function renderHeatmap(weeks, c) {
-  const list = (weeks || []).slice(-53);
-  if (!list.length) return `<text x="36" y="210" fill="${c.muted}" font-size="15">Contribution calendar will populate on next fetch.</text>`;
-  const x0 = 78, y0 = 166, pitch = 21, size = 16;
-  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  let lastLabelX = -100, monthSvg = "";
-  list.forEach((w, wi) => {
-    const first = w.contributionDays?.[0]?.date;
-    if (!first) return;
-    const m = Number(first.slice(5, 7)) - 1;
-    const x = x0 + wi * pitch;
-    if (wi === 0 || (Number(first.slice(8, 10)) <= 7 && x - lastLabelX >= 48)) {
-      monthSvg += `<text class="rise" style="animation-delay:${(wi * 0.012).toFixed(2)}s" x="${x}" y="${y0 - 12}" fill="${c.muted}" font-size="12">${months[m]}</text>`;
-      lastLabelX = x;
-    }
-  });
-  const dayLabels = [1, 3, 5].map(d => {
-    const label = d === 1 ? "Mon" : d === 3 ? "Wed" : "Fri";
-    return `<text x="36" y="${y0 + d * pitch + 12}" fill="${c.muted}" font-size="12">${label}</text>`;
-  }).join("");
-
-  const cells = list.map((w, wi) => (w.contributionDays || []).slice(0, 7).map((d, di) => {
-    const cnt = d.contributionCount || 0;
-    const lvl = cnt === 0 ? 0 : cnt <= 2 ? 1 : cnt <= 5 ? 2 : cnt <= 9 ? 3 : 4;
-    const delay = (0.15 + wi * 0.016 + di * 0.025).toFixed(2);
-    const cls = lvl >= 3 ? "hhot" : "hcell";
-    const glowDelay = ((wi * 0.09 + di * 0.2) % 3.6).toFixed(2);
-    const style = lvl >= 3 ? `animation-delay:${delay}s, ${glowDelay}s` : `animation-delay:${delay}s`;
-    return `<rect class="${cls}" style="${style}" x="${x0 + wi * pitch}" y="${y0 + di * pitch}" width="${size}" height="${size}" rx="4" fill="${c.heat[lvl]}"/>`;
-  }).join("")).join("");
-
-  const legendX = x0 + list.length * pitch - 150;
-  const legendY = y0 + 7 * pitch + 16;
-  const legend = `<text x="${legendX}" y="${legendY + 12}" fill="${c.muted}" font-size="12">Less</text>`
-    + c.heat.map((col, i) => `<rect x="${legendX + 34 + i * 20}" y="${legendY}" width="14" height="14" rx="3" fill="${col}"/>`).join("")
-    + `<text x="${legendX + 140}" y="${legendY + 12}" fill="${c.muted}" font-size="12">More</text>`;
-
-  return `${monthSvg}${dayLabels}${cells}${legend}`;
 }
 
 save("Header", (t, c) => `${avatarMosaic(t, c)}
@@ -213,21 +161,10 @@ save("Languages", (t, c) => (data.languages || []).slice(0, 8).map((l, i) => {
   </g>`;
 }).join(""), 1280, 245);
 
-save("Streak", (t, c) => {
-  const { current, longest, activeDays } = computeStreaks(data.weeks);
-  const pills = [
-    { label: "Total Contributions", value: data.totalContributions || 0 },
-    { label: "Current Streak", value: `${current}d` },
-    { label: "Longest Streak", value: `${longest}d` },
-    { label: "Active Days", value: activeDays }
-  ].map((p, i) => `
-   <g class="popIn" style="animation-delay:${(0.06 * i).toFixed(2)}s">
-    <rect x="${34 + i * 304}" y="68" width="286" height="64" rx="12" fill="${c.card}" stroke="${c.border}"/>
-    <text x="${52 + i * 304}" y="92" fill="${c.muted}" font-size="13">${p.label}</text>
-    <text x="${52 + i * 304}" y="120" fill="${i === 0 ? c.accent : c.text}" font-size="24" font-weight="700">${p.value}</text>
-   </g>`).join("");
-  return `${pills}${renderHeatmap(data.weeks, c)}`;
-}, 1280, 355);
+const streakAnalytics = processStreakData(data);
+for (const theme of ["dark", "light"]) {
+  writes.push(fs.writeFile(path.join(out, `streak-${theme}.svg`), renderStreakCard(streakAnalytics, theme)));
+}
 
 save("Projects", (t, c) => config.projects.slice(0, 4).map((p, i) => {
   const x = 30 + (i % 2) * 615, y = 74 + Math.floor(i / 2) * 108;
@@ -253,6 +190,7 @@ save("Footer", (t, c) => `
  <rect class="blink" x="322" y="96" width="10" height="22" rx="2" fill="${c.accent}"/>
  <text class="mono rise" style="animation-delay:.35s" x="60" y="152" fill="${c.text}" font-size="18">Everything up-to-date ✓</text>`, 1280, 210);
 
+await Promise.all(writes);
 const names = ["header", "about", "stack", "stats", "languages", "streak", "projects", "links", "footer"];
 const picture = n => `<picture><source media="(prefers-color-scheme: dark)" srcset="generated/cards/${n}-dark.svg"><img src="generated/cards/${n}-light.svg" alt="${n} card" width="100%"></picture>`;
 const readme = `<!-- Generated by npm run build. Edit src/config/config.json instead. -->\n# ${config.name}\n\n${names.map(n => picture(n)).join("\n\n")}\n`;

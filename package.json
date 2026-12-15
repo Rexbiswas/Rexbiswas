@@ -11,6 +11,7 @@
     "render": "node src/render.mjs",
     "build": "node src/build.mjs",
     "validate": "node scripts/validate.mjs",
+    "test": "node --test tests/streak.test.mjs",
     "preview": "node scripts/preview.mjs"
   },
   "dependencies": {
