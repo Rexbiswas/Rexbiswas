@@ -39,14 +39,14 @@
   <circle class="pulse" cx="38" cy="40" r="4" fill="#A78BFA"/>
   <text class="slideL" x="52" y="47" fill="#F5EDFF" font-size="22" font-weight="700">Languages</text><g class="rise" style="animation-delay:0.00s">
    <text x="34" y="84" fill="#F5EDFF" font-size="16" font-weight="600">JavaScript</text>
-   <text class="mono" x="294" y="84" text-anchor="end" fill="#A78BFA" font-size="14">58%</text>
+   <text class="mono" x="294" y="84" text-anchor="end" fill="#A78BFA" font-size="14">54%</text>
    <rect x="34" y="96" width="260" height="12" rx="6" fill="#241536"/>
-   <rect class="barGrow" style="animation-delay:0.18s" x="34" y="96" width="150.8" height="12" rx="6" fill="#A78BFA"/>
+   <rect class="barGrow" style="animation-delay:0.18s" x="34" y="96" width="140.4" height="12" rx="6" fill="#A78BFA"/>
   </g><g class="rise" style="animation-delay:0.07s">
    <text x="338" y="84" fill="#F5EDFF" font-size="16" font-weight="600">TypeScript</text>
-   <text class="mono" x="598" y="84" text-anchor="end" fill="#A78BFA" font-size="14">33%</text>
+   <text class="mono" x="598" y="84" text-anchor="end" fill="#A78BFA" font-size="14">38%</text>
    <rect x="338" y="96" width="260" height="12" rx="6" fill="#241536"/>
-   <rect class="barGrow" style="animation-delay:0.25s" x="338" y="96" width="85.8" height="12" rx="6" fill="#A78BFA"/>
+   <rect class="barGrow" style="animation-delay:0.25s" x="338" y="96" width="98.8" height="12" rx="6" fill="#A78BFA"/>
   </g><g class="rise" style="animation-delay:0.14s">
    <text x="642" y="84" fill="#F5EDFF" font-size="16" font-weight="600">Python</text>
    <text class="mono" x="902" y="84" text-anchor="end" fill="#A78BFA" font-size="14">8%</text>
