@@ -41,7 +41,7 @@
  <g class="rise" style="animation-delay:0.00s">
   <rect x="30" y="72" width="228" height="132" rx="14" fill="#1B1133" stroke="#35204F"/>
   <text x="50" y="102" fill="#8B7A9E" font-size="15">Commits</text>
-  <text x="50" y="156" fill="#F5EDFF" font-size="40" font-weight="700">720</text>
+  <text x="50" y="156" fill="#F5EDFF" font-size="40" font-weight="700">708</text>
   <rect x="50" y="176" width="188" height="8" rx="4" fill="#241536"/>
   <rect class="barGrow" style="animation-delay:0.20s" x="50" y="176" width="188" height="8" rx="4" fill="#A78BFA"/>
  </g>
@@ -69,9 +69,9 @@
  <g class="rise" style="animation-delay:0.32s">
   <rect x="1014" y="72" width="228" height="132" rx="14" fill="#1B1133" stroke="#35204F"/>
   <text x="1034" y="102" fill="#8B7A9E" font-size="15">Repositories</text>
-  <text x="1034" y="156" fill="#F5EDFF" font-size="40" font-weight="700">14</text>
+  <text x="1034" y="156" fill="#F5EDFF" font-size="40" font-weight="700">13</text>
   <rect x="1034" y="176" width="188" height="8" rx="4" fill="#241536"/>
-  <rect class="barGrow" style="animation-delay:0.52s" x="1034" y="176" width="28" height="8" rx="4" fill="#A78BFA"/>
+  <rect class="barGrow" style="animation-delay:0.52s" x="1034" y="176" width="26" height="8" rx="4" fill="#A78BFA"/>
  </g>
  </g>
 </svg>
